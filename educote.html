@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>EduCôte – La Plateforme Éducative Ivoirienne</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vert: #0a7c4e;
+    --vert-clair: #12a467;
+    --orange: #f5882a;
+    --jaune: #f7c948;
+    --noir: #0d1117;
+    --fond: #f5f0e8;
+    --blanc: #ffffff;
+    --gris: #6b7280;
+    --card-bg: #fffdf8;
+    --shadow: 0 8px 32px rgba(10,124,78,0.13);
+    --shadow-orange: 0 8px 32px rgba(245,136,42,0.18);
+    --radius: 18px;
+    --radius-sm: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--fond);
+    color: var(--noir);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--noir);
+    color: var(--blanc);
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--vert), var(--orange));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 900;
+    color: white;
+    font-family: 'Playfair Display', serif;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 900;
+    background: linear-gradient(90deg, var(--vert-clair), var(--jaune));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .header-actions {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .btn-header {
+    background: var(--vert);
+    color: white; border: none;
+    padding: 7px 16px; border-radius: 20px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px;
+    cursor: pointer; transition: background .2s;
+  }
+  .btn-header:hover { background: var(--vert-clair); }
+  .burger {
+    display: none;
+    flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+  }
+  .burger span { width: 24px; height: 2px; background: white; border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 60%, #0a7c4e 100%);
+    color: white;
+    padding: 44px 20px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; right: -60px;
+    width: 250px; height: 250px;
+    background: radial-gradient(circle, rgba(245,136,42,0.18) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(247,201,72,0.18);
+    border: 1px solid var(--jaune);
+    color: var(--jaune);
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 18px; text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 7vw, 48px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--orange); }
+  .hero p {
+    font-size: 15px; color: rgba(255,255,255,0.78);
+    max-width: 400px; margin: 0 auto 28px;
+    line-height: 1.7;
+  }
+  .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--orange), #e07020);
+    color: white; border: none;
+    padding: 13px 28px; border-radius: 30px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px;
+    cursor: pointer; box-shadow: 0 4px 20px rgba(245,136,42,0.4);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,136,42,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    color: white; border: 1.5px solid rgba(255,255,255,0.3);
+    padding: 13px 28px; border-radius: 30px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 15px;
+    cursor: pointer; transition: background .2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.18); }
+
+  /* ── STATS ── */
+  .stats {
+    display: flex; gap: 0;
+    background: var(--blanc);
+    border-bottom: 2px solid #eee;
+    overflow-x: auto;
+  }
+  .stat-item {
+    flex: 1; min-width: 100px;
+    text-align: center; padding: 18px 12px;
+    border-right: 1px solid #eee;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 22px; font-weight: 700;
+    color: var(--vert);
+  }
+  .stat-label { font-size: 11px; color: var(--gris); font-weight: 600; margin-top: 3px; }
+
+  /* ── NAV TABS ── */
+  .nav-tabs {
+    display: flex; gap: 0;
+    background: var(--blanc);
+    overflow-x: auto;
+    border-bottom: 3px solid #eee;
+    position: sticky; top: 62px; z-index: 900;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .tab-btn {
+    flex: none;
+    padding: 14px 20px;
+    font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px;
+    color: var(--gris); background: none; border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer; white-space: nowrap;
+    transition: all .2s; display: flex; align-items: center; gap: 6px;
+  }
+  .tab-btn.active {
+    color: var(--vert); border-bottom-color: var(--vert);
+    background: rgba(10,124,78,0.04);
+  }
+  .tab-btn:hover { color: var(--vert); }
+
+  /* ── SECTIONS ── */
+  section { display: none; padding: 24px 16px; max-width: 700px; margin: 0 auto; }
+  section.active { display: block; }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 900; color: var(--noir);
+    margin-bottom: 6px;
+  }
+  .section-sub { font-size: 13px; color: var(--gris); margin-bottom: 24px; }
+
+  /* ── CLASSE CARDS ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .classe-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px 16px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all .2s;
+    text-align: center;
+  }
+  .classe-card:hover { border-color: var(--vert); transform: translateY(-3px); }
+  .classe-card.selected { border-color: var(--orange); background: rgba(245,136,42,0.06); }
+  .classe-icon { font-size: 32px; margin-bottom: 10px; }
+  .classe-name { font-weight: 800; font-size: 15px; color: var(--noir); }
+  .classe-desc { font-size: 11px; color: var(--gris); margin-top: 4px; }
+
+  /* ── MATIÈRES ── */
+  .matiere-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap: 12px; }
+  .matiere-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-sm);
+    padding: 16px 12px; text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    cursor: pointer; border: 2px solid transparent;
+    transition: all .2s;
+  }
+  .matiere-card:hover { border-color: var(--vert-clair); transform: translateY(-2px); }
+  .matiere-emoji { font-size: 26px; margin-bottom: 8px; }
+  .matiere-nom { font-weight: 800; font-size: 13px; }
+  .matiere-sub { font-size: 10px; color: var(--gris); margin-top: 3px; }
+
+  /* ── COURS CARD ── */
+  .cours-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1.5px solid #e8e8e0;
+  }
+  .cours-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .cours-header:hover { background: rgba(10,124,78,0.04); }
+  .cours-num {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--vert), var(--vert-clair));
+    color: white; font-weight: 900; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-family: 'Space Mono', monospace;
+  }
+  .cours-info { flex: 1; }
+  .cours-titre { font-weight: 800; font-size: 15px; }
+  .cours-meta { font-size: 11px; color: var(--gris); margin-top: 3px; }
+  .cours-chevron { color: var(--gris); font-size: 18px; transition: transform .3s; }
+  .cours-chevron.open { transform: rotate(90deg); }
+  .cours-body {
+    display: none; padding: 0 18px 18px;
+    border-top: 1px solid #eee;
+  }
+  .cours-body.open { display: block; }
+  .cours-contenu {
+    font-size: 14px; line-height: 1.8; color: #2d3748;
+    padding-top: 14px;
+    white-space: pre-wrap;
+  }
+  .cours-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .btn-action {
+    padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 12px;
+    border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
+    font-family: 'Nunito', sans-serif; transition: all .2s;
+  }
+  .btn-voix {
+    background: linear-gradient(135deg, var(--vert), var(--vert-clair));
+    color: white; box-shadow: 0 4px 14px rgba(10,124,78,0.3);
+  }
+  .btn-voix:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(10,124,78,0.4); }
+  .btn-voix.playing { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .btn-exercice {
+    background: linear-gradient(135deg, var(--orange), #e07020);
+    color: white; box-shadow: 0 4px 14px rgba(245,136,42,0.3);
+  }
+  .btn-quiz {
+    background: linear-gradient(135deg, #8e44ad, #9b59b6);
+    color: white;
+  }
+
+  /* ── EXERCICE ── */
+  .exercice-box {
+    background: linear-gradient(135deg, #fff8f0, #fff3e0);
+    border: 1.5px solid #f5c078;
+    border-radius: var(--radius-sm);
+    padding: 16px; margin-top: 14px;
+  }
+  .exercice-titre {
+    font-weight: 800; font-size: 14px; color: var(--orange);
+    display: flex; align-items: center; gap: 6px; margin-bottom: 12px;
+  }
+  .question-item {
+    background: white; border-radius: 8px; padding: 12px;
+    margin-bottom: 10px; border: 1px solid #f0e0c0;
+  }
+  .question-text { font-size: 13px; font-weight: 700; margin-bottom: 10px; color: #2d3748; }
+  .choix-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .choix-item {
+    padding: 8px 12px; border-radius: 8px; font-size: 13px;
+    cursor: pointer; border: 1.5px solid #e8d8b0; background: #fefefe;
+    transition: all .2s; font-weight: 600;
+  }
+  .choix-item:hover { border-color: var(--orange); background: rgba(245,136,42,0.06); }
+  .choix-item.correct { border-color: var(--vert); background: rgba(10,124,78,0.08); color: var(--vert); }
+  .choix-item.wrong { border-color: #e74c3c; background: rgba(231,76,60,0.08); color: #c0392b; }
+  .reponse-box {
+    background: linear-gradient(135deg, #e8f8f2, #d4efdf);
+    border: 1.5px solid var(--vert);
+    border-radius: 8px; padding: 12px; margin-top: 10px;
+    display: none;
+  }
+  .reponse-box.show { display: block; }
+  .reponse-titre { font-weight: 800; font-size: 12px; color: var(--vert); margin-bottom: 6px; }
+  .reponse-text { font-size: 13px; line-height: 1.7; }
+
+  /* ── ADMIN SECTION ── */
+  .admin-card {
+    background: var(--card-bg); border-radius: var(--radius);
+    padding: 20px; margin-bottom: 16px;
+    box-shadow: var(--shadow); border: 1.5px solid #e8e8e0;
+  }
+  .admin-title {
+    font-weight: 800; font-size: 16px; color: var(--noir);
+    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+  }
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 12px; font-weight: 700; color: var(--gris); margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 11px 14px;
+    border: 1.5px solid #e0ddd5; border-radius: 10px;
+    font-family: 'Nunito', sans-serif; font-size: 14px;
+    background: white; color: var(--noir);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--vert); }
+  .form-textarea { min-height: 120px; resize: vertical; }
+  .btn-save {
+    background: linear-gradient(135deg, var(--vert), var(--vert-clair));
+    color: white; border: none; width: 100%; padding: 13px;
+    border-radius: 12px; font-family: 'Nunito', sans-serif;
+    font-weight: 800; font-size: 15px; cursor: pointer;
+    box-shadow: 0 4px 16px rgba(10,124,78,0.3); transition: all .2s;
+  }
+  .btn-save:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,124,78,0.4); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: var(--noir); color: white; padding: 12px 24px;
+    border-radius: 30px; font-weight: 700; font-size: 14px;
+    z-index: 2000; opacity: 0; transition: opacity .3s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .toast.show { opacity: 1; }
+
+  /* ── VOIX PLAYER ── */
+  .voice-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: var(--noir); color: white;
+    padding: 12px 20px; display: none;
+    align-items: center; gap: 14px;
+    z-index: 1500; box-shadow: 0 -4px 20px rgba(0,0,0,0.3);
+  }
+  .voice-bar.active { display: flex; }
+  .voice-info { flex: 1; }
+  .voice-cours-title { font-size: 13px; font-weight: 700; color: var(--jaune); }
+  .voice-status { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+  .voice-controls { display: flex; gap: 8px; }
+  .voice-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+    border: none; color: white; font-size: 16px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .voice-btn:hover { background: rgba(255,255,255,0.22); }
+  .voice-btn.main { background: var(--vert); width: 42px; height: 42px; }
+
+  /* ── AI SECTION ── */
+  .ai-chat-box {
+    background: var(--card-bg); border-radius: var(--radius);
+    box-shadow: var(--shadow); overflow: hidden;
+    border: 1.5px solid #e8e8e0; margin-bottom: 16px;
+  }
+  .ai-messages {
+    min-height: 200px; max-height: 340px;
+    overflow-y: auto; padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.6; }
+  .msg.user { align-self: flex-end; background: var(--vert); color: white; border-radius: 14px 14px 4px 14px; }
+  .msg.ai { align-self: flex-start; background: white; color: var(--noir); border: 1.5px solid #e0ddd5; border-radius: 14px 14px 14px 4px; }
+  .msg.ai .msg-name { font-size: 11px; font-weight: 700; color: var(--vert); margin-bottom: 4px; }
+  .ai-input-row { display: flex; gap: 10px; padding: 12px 16px; border-top: 1px solid #eee; }
+  .ai-input {
+    flex: 1; padding: 10px 14px; border: 1.5px solid #e0ddd5;
+    border-radius: 22px; font-family: 'Nunito', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .2s;
+  }
+  .ai-input:focus { border-color: var(--vert); }
+  .ai-send {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--vert); border: none; color: white;
+    font-size: 18px; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; transition: background .2s;
+  }
+  .ai-send:hover { background: var(--vert-clair); }
+
+  /* ── CHIPS ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chip {
+    padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid; cursor: pointer; transition: all .2s;
+  }
+  .chip.vert { color: var(--vert); border-color: var(--vert); }
+  .chip.vert:hover, .chip.vert.active { background: var(--vert); color: white; }
+  .chip.orange { color: var(--orange); border-color: var(--orange); }
+  .chip.orange:hover, .chip.orange.active { background: var(--orange); color: white; }
+
+  /* ── PROGRESS ── */
+  .progress-bar { background: #e0ddd5; border-radius: 20px; height: 8px; margin-top: 8px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--vert), var(--vert-clair)); border-radius: 20px; transition: width .6s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 480px) {
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 36px 16px 44px; }
+    .stats { flex-wrap: nowrap; }
+  }
+
+  /* ── LOADING ── */
+  .loading { text-align: center; padding: 40px; color: var(--gris); }
+  .spinner {
+    width: 36px; height: 36px; border: 3px solid #e0ddd5;
+    border-top-color: var(--vert); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin: 0 auto 14px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .tag {
+    display: inline-block; padding: 2px 10px;
+    border-radius: 20px; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px; margin-left: 8px;
+  }
+  .tag-new { background: rgba(245,136,42,0.15); color: var(--orange); }
+  .tag-ia { background: rgba(142,68,173,0.15); color: #8e44ad; }
+
+  .empty-state {
+    text-align: center; padding: 40px 20px; color: var(--gris);
+  }
+  .empty-icon { font-size: 48px; margin-bottom: 14px; }
+  .empty-text { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .empty-sub { font-size: 13px; }
+
+  footer {
+    background: var(--noir); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 24px 16px; margin-top: 40px;
+    font-size: 12px;
+  }
+  footer strong { color: var(--jaune); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">E</div>
+    <div class="logo-text">EduCôte</div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-header" onclick="showTab('admin')">+ Ajouter</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🇨🇮 Plateforme Éducative Ivoirienne</div>
+  <h1>Apprends mieux,<br>réussis <span>ensemble</span></h1>
+  <p>Cours structurés, exercices interactifs et voix d'enseignant pour chaque classe et chaque matière.</p>
+  <div class="hero-btns">
+    <button class="btn-primary" onclick="showTab('cours')">📚 Voir les cours</button>
+    <button class="btn-secondary" onclick="showTab('ai')">🤖 Aide IA</button>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item">
+    <div class="stat-num" id="statCours">0</div>
+    <div class="stat-label">Cours</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num" id="statEx">0</div>
+    <div class="stat-label">Exercices</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Classes</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">12</div>
+    <div class="stat-label">Matières</div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <button class="tab-btn active" onclick="showTab('accueil')" id="tab-accueil">🏠 Accueil</button>
+  <button class="tab-btn" onclick="showTab('cours')" id="tab-cours">📚 Cours</button>
+  <button class="tab-btn" onclick="showTab('exercices')" id="tab-exercices">✏️ Exercices</button>
+  <button class="tab-btn" onclick="showTab('ai')" id="tab-ai">🤖 IA <span class="tag tag-ia">NEW</span></button>
+  <button class="tab-btn" onclick="showTab('admin')" id="tab-admin">⚙️ Admin</button>
+</div>
+
+<!-- ═══ SECTION: ACCUEIL ═══ -->
+<section id="sec-accueil" class="active">
+  <div class="section-title">Bienvenue ! 👋</div>
+  <div class="section-sub">Choisis ta classe pour commencer</div>
+
+  <div class="grid-2">
+    <div class="classe-card" onclick="filtrerParClasse('CP')">
+      <div class="classe-icon">🎒</div>
+      <div class="classe-name">CP / CE1</div>
+      <div class="classe-desc">Primaire début</div>
+    </div>
+    <div class="classe-card" onclick="filtrerParClasse('CE2')">
+      <div class="classe-icon">📖</div>
+      <div class="classe-name">CE2 / CM1</div>
+      <div class="classe-desc">Primaire avancé</div>
+    </div>
+    <div class="classe-card" onclick="filtrerParClasse('CM2')">
+      <div class="classe-icon">🏫</div>
+      <div class="classe-name">CM2 / 6ème</div>
+      <div class="classe-desc">Entrée secondaire</div>
+    </div>
+    <div class="classe-card" onclick="filtrerParClasse('3eme')">
+      <div class="classe-icon">📐</div>
+      <div class="classe-name">5ème / 4ème / 3ème</div>
+      <div class="classe-desc">Collège</div>
+    </div>
+    <div class="classe-card" onclick="filtrerParClasse('2nde')">
+      <div class="classe-icon">🔬</div>
+      <div class="classe-name">2nde / 1ère</div>
+      <div class="classe-desc">Lycée</div>
+    </div>
+    <div class="classe-card" onclick="filtrerParClasse('Terminale')">
+      <div class="classe-icon">🎓</div>
+      <div class="classe-name">Terminale</div>
+      <div class="classe-desc">Baccalauréat</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 24px; padding: 18px; background: linear-gradient(135deg, #fff8f0, #fff3e0); border-radius: var(--radius); border: 1.5px solid #f5c078;">
+    <div style="font-weight: 800; font-size: 15px; margin-bottom: 10px;">🌟 Matières disponibles</div>
+    <div class="matiere-grid" id="matiereGrid">
+      <div class="matiere-card" onclick="filtrerParMatiere('Mathématiques')"><div class="matiere-emoji">🔢</div><div class="matiere-nom">Maths</div></div>
+      <div class="matiere-card" onclick="filtrerParMatiere('Français')"><div class="matiere-emoji">📝</div><div class="matiere-nom">Français</div></div>
+      <div class="matiere-card" onclick="filtrerParMatiere('SVT')"><div class="matiere-emoji">🌱</div><div class="matiere-nom">SVT</div></div>
+      <div class="matiere-card" onclick="filtrerParMatiere('Physique')"><div class="matiere-emoji">⚛️</div><div class="matiere-nom">Physique</div></div>
+      <div class="matiere-card" onclick="filtrerParMatiere('Histoire')"><div class="matiere-emoji">🏛️</div><div class="matiere-nom">Histoire</div></div>
+      <div class="matiere-card" onclick="filtrerParMatiere('Géographie')"><div class="matiere-emoji">🌍</div><div class="matiere-nom">Géographie</div></div>
+      <div class="matiere-card" onclick="filtrerParMatiere('Anglais')"><div class="matiere-emoji">🇬🇧</div><div class="matiere-nom">Anglais</div></div>
+      <div class="matiere-card" onclick="filtrerParMatiere('Informatique')"><div class="matiere-emoji">💻</div><div class="matiere-nom">Informatique</div></div>
+      <div class="matiere-card" onclick="filtrerParMatiere('Intelligence Artificielle')"><div class="matiere-emoji">🤖</div><div class="matiere-nom">IA</div><div class="matiere-sub">Nouveau!</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION: COURS ═══ -->
+<section id="sec-cours">
+  <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+    <div class="section-title">📚 Cours</div>
+    <button class="btn-action btn-voix" style="font-size:11px;" onclick="showTab('admin')">+ Ajouter</button>
+  </div>
+  <div class="section-sub">Filtre par classe ou matière</div>
+
+  <div class="chips" id="filtreChips">
+    <div class="chip vert active" onclick="filtrerCours('tous', this)">Tous</div>
+    <div class="chip vert" onclick="filtrerCours('Terminale', this)">Terminale</div>
+    <div class="chip vert" onclick="filtrerCours('2nde', this)">2nde/1ère</div>
+    <div class="chip vert" onclick="filtrerCours('3eme', this)">Collège</div>
+    <div class="chip orange" onclick="filtrerCours('Informatique', this)">💻 Info</div>
+    <div class="chip orange" onclick="filtrerCours('Intelligence Artificielle', this)">🤖 IA</div>
+    <div class="chip orange" onclick="filtrerCours('Mathématiques', this)">🔢 Maths</div>
+  </div>
+
+  <div id="coursListe">
+    <div class="loading"><div class="spinner"></div>Chargement...</div>
+  </div>
+</section>
+
+<!-- ═══ SECTION: EXERCICES ═══ -->
+<section id="sec-exercices">
+  <div class="section-title">✏️ Exercices</div>
+  <div class="section-sub">Teste tes connaissances avec des corrections détaillées</div>
+  <div id="exercicesListe">
+    <div class="loading"><div class="spinner"></div>Chargement...</div>
+  </div>
+</section>
+
+<!-- ═══ SECTION: IA ═══ -->
+<section id="sec-ai">
+  <div class="section-title">🤖 Assistant IA <span class="tag tag-ia">IA</span></div>
+  <div class="section-sub">Pose tes questions à ton professeur IA 24h/24</div>
+
+  <div class="ai-chat-box">
+    <div class="ai-messages" id="aiMessages">
+      <div class="msg ai">
+        <div class="msg-name">🎓 Professeur IA – EduCôte</div>
+        Bonjour ! Je suis ton professeur IA. Pose-moi n'importe quelle question sur tes cours, tes exercices ou un concept difficile. Je suis là pour t'aider ! 🌟
+      </div>
+    </div>
+    <div class="ai-input-row">
+      <input class="ai-input" id="aiInput" placeholder="Pose ta question ici…" onkeydown="if(event.key==='Enter')envoyerIA()">
+      <button class="ai-send" onclick="envoyerIA()">➤</button>
+    </div>
+  </div>
+
+  <div style="margin-top: 16px;">
+    <div style="font-weight: 800; font-size: 14px; margin-bottom: 10px; color: var(--gris);">💡 Questions rapides :</div>
+    <div class="chips">
+      <div class="chip vert" onclick="questionRapide('Explique-moi la photosynthèse simplement')">Photosynthèse</div>
+      <div class="chip vert" onclick="questionRapide('Comment résoudre une équation du 2ème degré ?')">Équation 2nd degré</div>
+      <div class="chip orange" onclick="questionRapide('Qu\'est-ce que l\'intelligence artificielle ?')">C'est quoi l'IA ?</div>
+      <div class="chip orange" onclick="questionRapide('Explique-moi Python en langage simple')">Python facile</div>
+      <div class="chip vert" onclick="questionRapide('Qu\'est-ce que la décolonisation de l\'Afrique ?')">Décolonisation Afrique</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION: ADMIN ═══ -->
+<section id="sec-admin">
+  <div class="section-title">⚙️ Administration</div>
+  <div class="section-sub">Ajouter et gérer les cours et exercices</div>
+
+  <!-- Ajouter un cours -->
+  <div class="admin-card">
+    <div class="admin-title">📚 Ajouter un cours</div>
+    <div class="form-group">
+      <label class="form-label">Titre du cours *</label>
+      <input class="form-input" id="admTitre" placeholder="Ex: Les fonctions mathématiques">
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div class="form-group">
+        <label class="form-label">Classe *</label>
+        <select class="form-select" id="admClasse">
+          <option value="CP">CP / CE1</option>
+          <option value="CE2">CE2 / CM1</option>
+          <option value="CM2">CM2 / 6ème</option>
+          <option value="3eme">Collège (5-3ème)</option>
+          <option value="2nde">2nde / 1ère</option>
+          <option value="Terminale" selected>Terminale</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Matière *</label>
+        <select class="form-select" id="admMatiere">
+          <option>Mathématiques</option>
+          <option>Français</option>
+          <option>SVT</option>
+          <option>Physique</option>
+          <option>Chimie</option>
+          <option>Histoire</option>
+          <option>Géographie</option>
+          <option>Anglais</option>
+          <option>Philosophie</option>
+          <option>Informatique</option>
+          <option>Intelligence Artificielle</option>
+          <option>Éducation Civique</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Durée de lecture</label>
+      <input class="form-input" id="admDuree" placeholder="Ex: 15 min">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Contenu du cours *</label>
+      <textarea class="form-textarea" id="admContenu" style="min-height: 180px;" placeholder="Tape ou colle le contenu du cours ici. Tu peux structurer avec des titres, des points, des exemples..."></textarea>
+    </div>
+    <button class="btn-save" onclick="ajouterCours()">💾 Enregistrer le cours</button>
+  </div>
+
+  <!-- Ajouter exercice -->
+  <div class="admin-card">
+    <div class="admin-title">✏️ Ajouter un exercice (QCM)</div>
+    <div class="form-group">
+      <label class="form-label">Question *</label>
+      <input class="form-input" id="exQuestion" placeholder="Énoncé de la question">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Choix A</label>
+      <input class="form-input" id="exA" placeholder="Option A">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Choix B</label>
+      <input class="form-input" id="exB" placeholder="Option B">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Choix C</label>
+      <input class="form-input" id="exC" placeholder="Option C">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Bonne réponse</label>
+      <select class="form-select" id="exBonne">
+        <option value="A">A</option>
+        <option value="B">B</option>
+        <option value="C">C</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Explication de la réponse</label>
+      <textarea class="form-textarea" id="exExplication" style="min-height: 80px;" placeholder="Explique pourquoi c'est la bonne réponse..."></textarea>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:14px;">
+      <div class="form-group">
+        <label class="form-label">Classe</label>
+        <select class="form-select" id="exClasse">
+          <option value="CP">CP / CE1</option>
+          <option value="CE2">CE2 / CM1</option>
+          <option value="CM2">CM2 / 6ème</option>
+          <option value="3eme">Collège</option>
+          <option value="2nde">2nde / 1ère</option>
+          <option value="Terminale" selected>Terminale</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Matière</label>
+        <select class="form-select" id="exMatiere">
+          <option>Mathématiques</option>
+          <option>Français</option>
+          <option>SVT</option>
+          <option>Physique</option>
+          <option>Chimie</option>
+          <option>Histoire</option>
+          <option>Géographie</option>
+          <option>Anglais</option>
+          <option>Philosophie</option>
+          <option>Informatique</option>
+          <option>Intelligence Artificielle</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-save" onclick="ajouterExercice()">💾 Enregistrer l'exercice</button>
+  </div>
+
+  <!-- Liste des cours enregistrés -->
+  <div class="admin-card">
+    <div class="admin-title">📋 Cours enregistrés (<span id="nbCours">0</span>)</div>
+    <div id="adminCoursList"></div>
+  </div>
+</section>
+
+<!-- VOICE BAR -->
+<div class="voice-bar" id="voiceBar">
+  <div>🎙️</div>
+  <div class="voice-info">
+    <div class="voice-cours-title" id="voiceTitle">Lecture en cours...</div>
+    <div class="voice-status" id="voiceStatus">Professeur Kouassi – EduCôte</div>
+  </div>
+  <div class="voice-controls">
+    <button class="voice-btn" onclick="pauseVoice()" id="voicePauseBtn">⏸</button>
+    <button class="voice-btn" onclick="stopVoice()" style="font-size:13px;">⏹</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  <strong>EduCôte</strong> – La plateforme éducative ivoirienne 🇨🇮<br>
+  <span style="font-size:11px; margin-top:4px; display:block;">Hébergeable sur GitHub Pages · Netlify · Vercel – 100% gratuit</span>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════
+// DONNÉES
+// ═══════════════════════════════════════════
+let cours = JSON.parse(localStorage.getItem('educote_cours') || '[]');
+let exercices = JSON.parse(localStorage.getItem('educote_exercices') || '[]');
+
+// Cours d'exemple si vide
+if (cours.length === 0) {
+  cours = [
+    {
+      id: 1, titre: "Introduction à l'Intelligence Artificielle",
+      classe: "Terminale", matiere: "Intelligence Artificielle",
+      duree: "20 min",
+      contenu: `🤖 QU'EST-CE QUE L'INTELLIGENCE ARTIFICIELLE ?
+
+L'Intelligence Artificielle (IA) est la capacité d'une machine à imiter l'intelligence humaine pour effectuer des tâches comme la reconnaissance, l'apprentissage, la résolution de problèmes et la prise de décision.
+
+📌 DÉFINITION SIMPLE :
+L'IA, c'est quand un ordinateur "réfléchit" et "apprend" comme un être humain, mais très rapidement et sans se fatiguer.
+
+🌍 EXEMPLES DU QUOTIDIEN :
+• Le correcteur automatique de ton téléphone → c'est de l'IA
+• Les recommandations de YouTube → c'est de l'IA
+• La reconnaissance faciale → c'est de l'IA
+• Les voitures autonomes → c'est de l'IA
+• ChatGPT et Claude → c'est de l'IA générative
+
+📚 LES GRANDES FAMILLES DE L'IA :
+1. IA Symbolique : suit des règles précises programmées par l'homme
+2. Machine Learning : la machine apprend à partir d'exemples (données)
+3. Deep Learning : utilise des réseaux de neurones artificiels très profonds
+4. IA Générative : crée du texte, des images, de la musique (ex: ChatGPT)
+
+🧠 COMMENT ÇA FONCTIONNE ?
+L'IA s'entraîne sur des millions de données → elle détecte des patterns (répétitions) → elle prédit ou génère des réponses.
+
+Exemple : Pour reconnaître un chien, l'IA a vu 1 million de photos de chiens et a appris leurs caractéristiques communes.
+
+⚠️ LES LIMITES DE L'IA :
+• L'IA peut se tromper (elle n'est pas parfaite)
+• Elle a besoin de beaucoup de données
+• Elle ne "comprend" pas vraiment, elle calcule
+• Elle peut avoir des biais si les données sont biaisées
+
+🎯 CONCLUSION :
+L'IA est un outil puissant créé par l'homme pour aider l'homme. Apprendre l'IA aujourd'hui, c'est préparer ton avenir !`
+    },
+    {
+      id: 2, titre: "Les Fonctions Mathématiques",
+      classe: "Terminale", matiere: "Mathématiques",
+      duree: "25 min",
+      contenu: `📐 LES FONCTIONS MATHÉMATIQUES – Cours Terminale
+
+🔑 DÉFINITION :
+Une fonction f est une relation qui associe à chaque élément x d'un ensemble de départ (domaine) UN SEUL élément y de l'ensemble d'arrivée.
+On note : f(x) = y  ou  y = f(x)
+
+📌 VOCABULAIRE ESSENTIEL :
+• x = variable (la valeur qu'on choisit)
+• f(x) = image de x par f (le résultat)
+• Domaine de définition Df = ensemble des x autorisés
+
+🌟 LES FONCTIONS DE RÉFÉRENCE :
+
+1️⃣ Fonction affine : f(x) = ax + b
+   • a = coefficient directeur (pente)
+   • b = ordonnée à l'origine
+   • Exemple : f(x) = 2x + 3
+
+2️⃣ Fonction carré : f(x) = x²
+   • Domaine : tous les réels
+   • Minimum en x = 0, f(0) = 0
+
+3️⃣ Fonction inverse : f(x) = 1/x
+   • Domaine : x ≠ 0
+
+4️⃣ Fonction racine carrée : f(x) = √x
+   • Domaine : x ≥ 0
+
+📊 SENS DE VARIATION :
+• f est CROISSANTE sur [a,b] si : x₁ < x₂ ⟹ f(x₁) < f(x₂)
+• f est DÉCROISSANTE sur [a,b] si : x₁ < x₂ ⟹ f(x₁) > f(x₂)
+
+🧮 EXEMPLE RÉSOLU :
+Soit f(x) = x² - 4x + 3
+1. Calculer f(0) = 0 - 0 + 3 = 3
+2. Calculer f(2) = 4 - 8 + 3 = -1
+3. Trouver les racines : x² - 4x + 3 = 0
+   ⟹ (x-1)(x-3) = 0
+   ⟹ x = 1 ou x = 3`
+    },
+    {
+      id: 3, titre: "Python : Débuter en Programmation",
+      classe: "Terminale", matiere: "Informatique",
+      duree: "30 min",
+      contenu: `💻 PYTHON – COURS DÉBUTANT
+
+🐍 QU'EST-CE QUE PYTHON ?
+Python est un langage de programmation facile à apprendre et très puissant. Il est utilisé dans l'IA, les sites web, l'analyse de données et bien plus !
+
+🚀 POURQUOI PYTHON ?
+• Syntaxe simple (ressemble presque au français anglais)
+• Utilisé par Google, Netflix, Instagram
+• Parfait pour l'IA et la Data Science
+• Gratuit et open source
+
+📌 LES BASES :
+
+1️⃣ AFFICHER DU TEXTE :
+print("Bonjour Côte d'Ivoire !")
+→ Résultat : Bonjour Côte d'Ivoire !
+
+2️⃣ LES VARIABLES :
+nom = "Kouadio"
+age = 17
+taille = 1.75
+print(nom)  → Kouadio
+print(age)  → 17
+
+3️⃣ LES TYPES DE DONNÉES :
+• Texte (str) : "Bonjour"
+• Nombre entier (int) : 42
+• Décimal (float) : 3.14
+• Vrai/Faux (bool) : True, False
+
+4️⃣ LES OPÉRATIONS :
+a = 10
+b = 3
+print(a + b)   → 13  (addition)
+print(a - b)   → 7   (soustraction)
+print(a * b)   → 30  (multiplication)
+print(a / b)   → 3.33 (division)
+print(a % b)   → 1   (reste)
+
+5️⃣ LES CONDITIONS :
+age = 17
+if age >= 18:
+    print("Tu es majeur")
+else:
+    print("Tu es mineur")
+
+6️⃣ LES BOUCLES :
+# Compter de 1 à 5
+for i in range(1, 6):
+    print(i)
+
+# Répéter tant que...
+i = 0
+while i < 3:
+    print("Tour", i)
+    i = i + 1
+
+7️⃣ LES FONCTIONS :
+def saluer(prenom):
+    print("Bonjour", prenom, "!")
+
+saluer("Aya")   → Bonjour Aya !
+saluer("Kofi")  → Bonjour Kofi !
+
+🎯 TON PREMIER PROGRAMME COMPLET :
+prenom = input("Quel est ton prénom ? ")
+age = int(input("Quel âge as-tu ? "))
+print("Bonjour", prenom, "! Tu as", age, "ans.")
+if age >= 18:
+    print("Tu peux voter !")
+else:
+    print("Encore", 18 - age, "ans avant de voter.")`
+    }
+  ];
+  sauvegarder();
+}
+
+if (exercices.length === 0) {
+  exercices = [
+    {
+      id: 1, question: "Quel est l'exemple le PLUS courant d'IA dans notre vie quotidienne ?",
+      A: "Un marteau", B: "Le correcteur automatique du téléphone", C: "Une calculatrice simple",
+      bonne: "B", explication: "Le correcteur automatique utilise le Machine Learning pour prédire les mots que tu veux taper. Il apprend de tes habitudes d'écriture. C'est bien de l'Intelligence Artificielle !",
+      classe: "Terminale", matiere: "Intelligence Artificielle"
+    },
+    {
+      id: 2, question: "Quelle est la valeur de f(3) si f(x) = 2x² - 1 ?",
+      A: "5", B: "17", C: "7",
+      bonne: "B", explication: "f(3) = 2×(3)² - 1 = 2×9 - 1 = 18 - 1 = 17. On remplace x par 3 dans la formule. Attention à l'ordre des opérations : d'abord le carré, puis la multiplication, puis la soustraction.",
+      classe: "Terminale", matiere: "Mathématiques"
+    },
+    {
+      id: 3, question: "En Python, quelle instruction affiche du texte à l'écran ?",
+      A: "show()", B: "display()", C: "print()",
+      bonne: "C", explication: "En Python, la fonction print() permet d'afficher du texte ou des variables. Exemple : print('Bonjour') affiche le mot Bonjour sur l'écran.",
+      classe: "Terminale", matiere: "Informatique"
+    }
+  ];
+  sauvegarder();
+}
+
+function sauvegarder() {
+  localStorage.setItem('educote_cours', JSON.stringify(cours));
+  localStorage.setItem('educote_exercices', JSON.stringify(exercices));
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('statCours').textContent = cours.length;
+  document.getElementById('statEx').textContent = exercices.length;
+}
+
+// ═══════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════
+function showTab(tab) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('sec-' + tab).classList.add('active');
+  const tabEl = document.getElementById('tab-' + tab);
+  if (tabEl) tabEl.classList.add('active');
+
+  if (tab === 'cours') renderCours(cours);
+  if (tab === 'exercices') renderExercices(exercices);
+  if (tab === 'admin') renderAdminList();
+
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ═══════════════════════════════════════════
+// RENDER COURS
+// ═══════════════════════════════════════════
+function renderCours(liste) {
+  const container = document.getElementById('coursListe');
+  if (liste.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">Aucun cours trouvé</div><div class="empty-sub">Ajoute des cours depuis l'onglet Admin</div></div>`;
+    return;
+  }
+  container.innerHTML = liste.map((c, i) => `
+    <div class="cours-card">
+      <div class="cours-header" onclick="toggleCours(${i})">
+        <div class="cours-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="cours-info">
+          <div class="cours-titre">${c.titre}</div>
+          <div class="cours-meta">📚 ${c.classe} &nbsp;|&nbsp; ${c.matiere} &nbsp;|&nbsp; ⏱ ${c.duree || '~'}</div>
+        </div>
+        <div class="cours-chevron" id="chev${i}">›</div>
+      </div>
+      <div class="cours-body" id="body${i}">
+        <div class="cours-contenu">${c.contenu}</div>
+        <div class="cours-actions">
+          <button class="btn-action btn-voix" id="btnVoix${i}" onclick="lireVoix(${i})">🎙️ Écouter</button>
+          <button class="btn-action btn-exercice" onclick="showTab('exercices')">✏️ Exercices</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleCours(i) {
+  const body = document.getElementById('body'+i);
+  const chev = document.getElementById('chev'+i);
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.cours-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.cours-chevron').forEach(c => { c.classList.remove('open'); c.textContent = '›'; });
+  if (!isOpen) {
+    body.classList.add('open');
+    chev.classList.add('open');
+    chev.textContent = '›';
+  }
+}
+
+function filtrerCours(filtre, el) {
+  document.querySelectorAll('#filtreChips .chip').forEach(c => c.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (filtre === 'tous') return renderCours(cours);
+  const filtered = cours.filter(c => c.classe === filtre || c.matiere === filtre);
+  renderCours(filtered);
+}
+
+function filtrerParClasse(classe) {
+  showTab('cours');
+  setTimeout(() => {
+    const filtered = cours.filter(c => c.classe === classe);
+    renderCours(filtered);
+    document.querySelectorAll('#filtreChips .chip').forEach(c => c.classList.remove('active'));
+  }, 100);
+}
+
+function filtrerParMatiere(mat) {
+  showTab('cours');
+  setTimeout(() => {
+    const filtered = cours.filter(c => c.matiere === mat);
+    renderCours(filtered);
+  }, 100);
+}
+
+// ═══════════════════════════════════════════
+// RENDER EXERCICES
+// ═══════════════════════════════════════════
+function renderExercices(liste) {
+  const container = document.getElementById('exercicesListe');
+  if (liste.length === 0) {
+    container.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div class="empty-text">Aucun exercice</div><div class="empty-sub">Ajoute des exercices depuis l'onglet Admin</div></div>`;
+    return;
+  }
+  container.innerHTML = liste.map((ex, i) => `
+    <div class="exercice-box" style="margin-bottom:16px;">
+      <div class="exercice-titre">✏️ Exercice ${i+1} – ${ex.matiere} (${ex.classe})</div>
+      <div class="question-item">
+        <div class="question-text">❓ ${ex.question}</div>
+        <ul class="choix-list">
+          <li class="choix-item" id="ex${i}A" onclick="repondre(${i},'A')"><strong>A.</strong> ${ex.A}</li>
+          <li class="choix-item" id="ex${i}B" onclick="repondre(${i},'B')"><strong>B.</strong> ${ex.B}</li>
+          <li class="choix-item" id="ex${i}C" onclick="repondre(${i},'C')"><strong>C.</strong> ${ex.C}</li>
+        </ul>
+        <div class="reponse-box" id="rep${i}">
+          <div class="reponse-titre">✅ Réponse correcte : ${ex.bonne} – Explication :</div>
+          <div class="reponse-text">${ex.explication}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function repondre(i, choix) {
+  const ex = exercices[i];
+  ['A','B','C'].forEach(l => {
+    const el = document.getElementById(`ex${i}${l}`);
+    el.classList.remove('correct','wrong');
+    if (l === ex.bonne) el.classList.add('correct');
+    else if (l === choix && choix !== ex.bonne) el.classList.add('wrong');
+  });
+  document.getElementById(`rep${i}`).classList.add('show');
+}
+
+// ═══════════════════════════════════════════
+// VOIX (Text-to-Speech)
+// ═══════════════════════════════════════════
+let utterance = null;
+let isPaused = false;
+
+function lireVoix(idx) {
+  const c = cours[idx];
+  stopVoice();
+
+  utterance = new SpeechSynthesisUtterance(
+    `Cours de ${c.matiere}, classe ${c.classe}. ${c.titre}. ${c.contenu}`
+  );
+
+  // Choisir une voix masculine en français
+  const voix = window.speechSynthesis.getVoices();
+  const voixFR = voix.find(v => v.lang.startsWith('fr') && v.name.toLowerCase().includes('male'))
+              || voix.find(v => v.lang.startsWith('fr'))
+              || voix[0];
+  if (voixFR) utterance.voice = voixFR;
+
+  utterance.lang = 'fr-FR';
+  utterance.rate = 0.88;    // légèrement lent = plus clair
+  utterance.pitch = 0.9;    // voix un peu grave = masculin
+  utterance.volume = 1;
+
+  const bar = document.getElementById('voiceBar');
+  document.getElementById('voiceTitle').textContent = c.titre;
+  document.getElementById('voiceStatus').textContent = `🎙️ Professeur Kouassi – ${c.matiere}`;
+  bar.classList.add('active');
+
+  const btn = document.getElementById('btnVoix'+idx);
+  if (btn) { btn.textContent = '⏹ Arrêter'; btn.classList.add('playing'); }
+
+  utterance.onend = () => {
+    bar.classList.remove('active');
+    if (btn) { btn.textContent = '🎙️ Écouter'; btn.classList.remove('playing'); }
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function pauseVoice() {
+  if (!isPaused) {
+    window.speechSynthesis.pause();
+    document.getElementById('voicePauseBtn').textContent = '▶';
+    document.getElementById('voiceStatus').textContent = '⏸ En pause';
+    isPaused = true;
+  } else {
+    window.speechSynthesis.resume();
+    document.getElementById('voicePauseBtn').textContent = '⏸';
+    document.getElementById('voiceStatus').textContent = '🎙️ En cours de lecture...';
+    isPaused = false;
+  }
+}
+
+function stopVoice() {
+  window.speechSynthesis.cancel();
+  document.getElementById('voiceBar').classList.remove('active');
+  isPaused = false;
+  document.querySelectorAll('.btn-voix').forEach(b => { b.textContent = '🎙️ Écouter'; b.classList.remove('playing'); });
+}
+
+// Charger les voix (Chrome nécessite ça)
+window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+
+// ═══════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════
+function ajouterCours() {
+  const titre = document.getElementById('admTitre').value.trim();
+  const contenu = document.getElementById('admContenu').value.trim();
+  const classe = document.getElementById('admClasse').value;
+  const matiere = document.getElementById('admMatiere').value;
+  const duree = document.getElementById('admDuree').value.trim() || '~';
+
+  if (!titre || !contenu) { toast('⚠️ Remplis le titre et le contenu !'); return; }
+
+  cours.push({ id: Date.now(), titre, classe, matiere, duree, contenu });
+  sauvegarder();
+  document.getElementById('admTitre').value = '';
+  document.getElementById('admContenu').value = '';
+  document.getElementById('admDuree').value = '';
+  renderAdminList();
+  toast('✅ Cours ajouté avec succès !');
+}
+
+function ajouterExercice() {
+  const question = document.getElementById('exQuestion').value.trim();
+  const A = document.getElementById('exA').value.trim();
+  const B = document.getElementById('exB').value.trim();
+  const C = document.getElementById('exC').value.trim();
+  const bonne = document.getElementById('exBonne').value;
+  const explication = document.getElementById('exExplication').value.trim();
+  const classe = document.getElementById('exClasse').value;
+  const matiere = document.getElementById('exMatiere').value;
+
+  if (!question || !A || !B || !C) { toast('⚠️ Remplis tous les champs !'); return; }
+
+  exercices.push({ id: Date.now(), question, A, B, C, bonne, explication, classe, matiere });
+  sauvegarder();
+  document.getElementById('exQuestion').value = '';
+  document.getElementById('exA').value = '';
+  document.getElementById('exB').value = '';
+  document.getElementById('exC').value = '';
+  document.getElementById('exExplication').value = '';
+  toast('✅ Exercice ajouté !');
+}
+
+function supprimerCours(id) {
+  if (!confirm('Supprimer ce cours ?')) return;
+  cours = cours.filter(c => c.id !== id);
+  sauvegarder();
+  renderAdminList();
+  toast('🗑️ Cours supprimé');
+}
+
+function renderAdminList() {
+  document.getElementById('nbCours').textContent = cours.length;
+  const container = document.getElementById('adminCoursList');
+  if (cours.length === 0) { container.innerHTML = '<div style="color:var(--gris);font-size:13px;">Aucun cours enregistré.</div>'; return; }
+  container.innerHTML = cours.map(c => `
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eee;">
+      <div style="flex:1;">
+        <div style="font-weight:700;font-size:13px;">${c.titre}</div>
+        <div style="font-size:11px;color:var(--gris);">${c.classe} – ${c.matiere}</div>
+      </div>
+      <button onclick="supprimerCours(${c.id})" style="background:#fee;border:1px solid #fcc;color:#c00;border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-weight:700;">🗑️</button>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════
+// AI ASSISTANT
+// ═══════════════════════════════════════════
+async function envoyerIA() {
+  const input = document.getElementById('aiInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  ajouterMessage(msg, 'user');
+  const typingId = ajouterMessage('⏳ Professeur IA réfléchit...', 'ai', true);
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: `Tu es Professeur Kouassi, un enseignant ivoirien bienveillant, clair et pédagogue qui enseigne sur la plateforme EduCôte en Côte d'Ivoire. Tu réponds en français, de façon structurée, avec des exemples simples et locaux (noms ivoiriens, contexte africain). Tu utilises des emojis pour rendre l'explication vivante. Tu expliques toujours pas à pas, comme à un élève africain. Pour les cours d'informatique et d'IA, tu les rends très accessibles. Sois chaleureux, encourageant et motivant !`,
+        messages: [{ role: 'user', content: msg }]
+      })
+    });
+    const data = await res.json();
+    const reponse = data.content?.[0]?.text || "Je n'ai pas pu répondre. Réessaie !";
+    document.getElementById(typingId)?.remove();
+    ajouterMessage(reponse, 'ai');
+  } catch(e) {
+    document.getElementById(typingId)?.remove();
+    ajouterMessage('⚠️ Connexion impossible. Vérifie ta connexion internet et réessaie.', 'ai');
+  }
+}
+
+function ajouterMessage(texte, role, isTemp = false) {
+  const box = document.getElementById('aiMessages');
+  const id = 'msg-' + Date.now();
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.id = id;
+  if (role === 'ai') div.innerHTML = `<div class="msg-name">🎓 Professeur Kouassi</div>${texte.replace(/\n/g,'<br>')}`;
+  else div.textContent = texte;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return id;
+}
+
+function questionRapide(q) {
+  document.getElementById('aiInput').value = q;
+  envoyerIA();
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+updateStats();
+renderCours(cours);
+renderExercices(exercices);
+renderAdminList();
+</script>
+</body>
+</html>
